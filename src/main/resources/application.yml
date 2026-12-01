@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: customer-onboarding-workspace-provisioning
+  datasource:
+    url: jdbc:h2:mem:onboarding;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          workspace-provider:
+            client-id: demo-client
+            client-secret: demo-secret
+            authorization-grant-type: client_credentials
+            provider: workspace-provider
+        provider:
+          workspace-provider:
+            token-uri: http://localhost:9090/oauth/token
+
+app:
+  worker:
+    claim-lease-seconds: 60
+    max-attempts: 5
